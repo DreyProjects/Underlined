@@ -1,9 +1,16 @@
-# Underlined 1.1
+# Underlined
 
-Desarrollado por DreyProjects.
+Convierte los subrayados y las notas de un PDF en un resumen para repasar. Para Windows 10 y 11.
 
-App de Windows en C++ que muestra los subrayados y notas de un PDF como un
-resumen continuo. Usa [pdfannots](https://github.com/0xabu/pdfannots) 0.6 para leerlos.
+**[Descargar la última versión](https://github.com/DreyProjects/Underlined/releases/latest)**: no hace falta instalar nada más.
+
+![Lista de subrayados agrupados por capítulo, con las notas al margen](capturas/lista-claro.png)
+
+| Modo repaso | Tema oscuro |
+|---|---|
+| ![Una sola marca en grande sobre su color](capturas/repaso.png) | ![La misma lista con el tema oscuro](capturas/lista-oscuro.png) |
+
+Desarrollado por DreyProjects. Lee los subrayados con [pdfannots](https://github.com/0xabu/pdfannots).
 
 ## Uso
 
