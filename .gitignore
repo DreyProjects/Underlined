@@ -1,0 +1,13 @@
+# Libros y apuntes personales: nunca se suben
+*.pdf
+
+# El programa compilado se publica en Releases
+*.exe
+build/
+build-*/
+
+# Archivos del editor y de Windows
+.vs/
+.vscode/
+Thumbs.db
+desktop.ini
