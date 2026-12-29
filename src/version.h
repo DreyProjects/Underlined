@@ -3,8 +3,8 @@
 
 #define APP_NAME "Underlined"
 #define APP_DEVELOPER "DreyProjects"
-#define APP_VERSION "1.0"
-#define APP_VERSION_NUMBERS 1, 0, 0, 0
+#define APP_VERSION "1.1"
+#define APP_VERSION_NUMBERS 1, 1, 0, 0
 #define APP_YEAR 2026
 #define APP_MONTH 12
 #define APP_DAY 28

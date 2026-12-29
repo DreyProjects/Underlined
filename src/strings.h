@@ -33,7 +33,8 @@ inline const Strings SPANISH = {
     L"Copiar\tCtrl+C", L"Seleccionar todo\tCtrl+A",
     L"Documentos PDF (*.pdf)\0*.pdf\0Todos los archivos\0*.*\0", L"Markdown (*.md)\0*.md\0Texto (*.txt)\0*.txt\0",
     L" - subrayados",
-    L"No se pudo leer el PDF", L"No se encontró pdfannots. Instálalo con:\n\npip install pdfannots",
+    L"No se pudo leer el PDF", L"Falta el lector de subrayados. Vuelve a instalar Underlined o, si prefieres usar tu propio Python, "
+    L"escribe en PowerShell:\n\npip install pdfannots",
     L"No se pudo iniciar pdfannots.",
     L"pdfannots no pudo leer este archivo. Puede estar dañado, protegido con contraseña o no ser un PDF.",
     L"pdfannots devolvió una respuesta que no se pudo interpretar.", L"Detalle:",
@@ -56,7 +57,8 @@ inline const Strings ENGLISH = {
     L"Copy\tCtrl+C", L"Select all\tCtrl+A",
     L"PDF documents (*.pdf)\0*.pdf\0All files\0*.*\0", L"Markdown (*.md)\0*.md\0Text (*.txt)\0*.txt\0",
     L" - highlights",
-    L"Couldn't read the PDF", L"pdfannots was not found. Install it with:\n\npip install pdfannots",
+    L"Couldn't read the PDF", L"The highlight reader is missing. Reinstall Underlined or, to use your own Python, type in PowerShell:\n\n"
+    L"pip install pdfannots",
     L"Couldn't start pdfannots.",
     L"pdfannots couldn't read this file. It may be damaged, password-protected, or not a PDF.",
     L"pdfannots returned a response that couldn't be understood.", L"Details:",
@@ -70,7 +72,7 @@ struct InfoStrings {
     const wchar_t *toolTitle, *toolAbout, *toolInstalled, *toolMissing, *checkTool, *updateTool, *updating;
     const wchar_t *toolCurrent, *toolAvailable, *toolUpdated, *toolFailed, *waitReading, *waitUpdate;
     const wchar_t* newsTitle;
-    const wchar_t* news[7];
+    const wchar_t* news[8];  // las que sobran quedan vacías
 };
 
 inline const InfoStrings SPANISH_INFO = {
@@ -79,19 +81,14 @@ inline const InfoStrings SPANISH_INFO = {
     L"Hay una versión nueva: %.", L"No se pudo comprobar. Revisa tu conexión a internet y vuelve a intentarlo.",
     L"Todavía no hay versiones publicadas para descargar.",
     L"Lector de subrayados", L"Underlined lee los subrayados con pdfannots, un programa libre de otros autores.",
-    L"pdfannots instalado: versión", L"pdfannots no está instalado. Instálalo con: pip install pdfannots",
+    L"pdfannots instalado: versión", L"Falta pdfannots. Vuelve a instalar Underlined.",
     L"Buscar actualización de pdfannots", L"Actualizar pdfannots a la %", L"Actualizando pdfannots… No cierres la app.",
     L"Tienes el último pdfannots.", L"Hay un pdfannots nuevo: %.", L"pdfannots se actualizó a la versión %.",
     L"No se pudo actualizar pdfannots.", L"Podrás actualizarlo cuando termine la lectura del PDF.",
     L"Espera a que termine la actualización de pdfannots.",
     L"Novedades de la versión %",
-    {L"Tus subrayados como un resumen por capítulos, con tus notas al margen.",
-     L"Búsqueda y filtro por color.",
-     L"Modo repaso: una marca a la vez, en orden o al azar.",
-     L"Abre el PDF en la página de cada subrayado.",
-     L"Copia tus marcas o guárdalas en Markdown o texto.",
-     L"Libros recientes en la pantalla de inicio.",
-     L"Tema claro u oscuro, español o inglés y tamaño de letra ajustable."},
+    {L"Ya no hace falta instalar Python ni pdfannots: todo viene incluido.",
+     L"pdfannots se puede seguir actualizando desde esta pantalla. Si la descarga falla, se conserva el que tenías."},
 };
 
 inline const InfoStrings ENGLISH_INFO = {
@@ -100,17 +97,12 @@ inline const InfoStrings ENGLISH_INFO = {
     L"A new version is available: %.", L"Couldn't check. Check your internet connection and try again.",
     L"No versions have been published for download yet.",
     L"Highlight reader", L"Underlined reads highlights with pdfannots, a free program by other authors.",
-    L"pdfannots installed: version", L"pdfannots is not installed. Install it with: pip install pdfannots",
+    L"pdfannots installed: version", L"pdfannots is missing. Reinstall Underlined.",
     L"Check for a pdfannots update", L"Update pdfannots to %", L"Updating pdfannots… Don't close the app.",
     L"You have the latest pdfannots.", L"A new pdfannots is available: %.", L"pdfannots was updated to version %.",
     L"Couldn't update pdfannots.", L"You can update it when the PDF has finished loading.",
     L"Wait for the pdfannots update to finish.",
     L"What's new in version %",
-    {L"Your highlights as a summary by chapter, with your notes in the margin.",
-     L"Search and filter by color.",
-     L"Review mode: one highlight at a time, in order or shuffled.",
-     L"Opens the PDF at the page of each highlight.",
-     L"Copy your highlights or save them as Markdown or text.",
-     L"Recent books on the home screen.",
-     L"Light or dark theme, Spanish or English, and adjustable text size."},
+    {L"You no longer need to install Python or pdfannots: everything is included.",
+     L"You can still update pdfannots from this screen. If the download fails, the one you had is kept."},
 };

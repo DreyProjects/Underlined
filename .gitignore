@@ -5,6 +5,9 @@
 *.exe
 *.zip
 publicar/
+
+# Python y pdfannots incluidos: los crea instalador/preparar_lector.py
+lector/
 build/
 build-*/
 

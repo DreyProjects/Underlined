@@ -41,7 +41,10 @@ private:
     bool cancelled_ = false;
 };
 
-// python.exe con el que funciona pdfannots, o vacío si no se encuentra.
+// Carpeta "lector" que acompaña a la app, con su propio Python y pdfannots. Vacía si no está.
+std::wstring bundledReader();
+
+// python.exe con el que funciona pdfannots: el incluido o, si falta, el del equipo. Vacío si no hay.
 std::wstring pdfannotsPython();
 
 std::string toUtf8(const std::wstring& s);

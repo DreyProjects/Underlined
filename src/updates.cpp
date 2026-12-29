@@ -7,6 +7,7 @@
 #include <winhttp.h>
 
 #include <exception>
+#include <filesystem>
 #include <memory>
 #include <vector>
 
@@ -128,7 +129,48 @@ UpdateResult checkPdfannots() {
     return r;
 }
 
+// Actualiza el pdfannots incluido en la carpeta "lector". La versión nueva se prepara en otra carpeta y solo
+// reemplaza a la actual si funciona: un corte de internet no puede dejar la app sin lector.
+UpdateResult updateBundled(const std::filesystem::path& reader) {
+    UpdateResult r;
+    std::error_code error;
+    const auto current = reader / L"lib", fresh = reader / L"lib.nueva", old = reader / L"lib.anterior";
+    std::filesystem::remove_all(fresh, error);
+    std::filesystem::remove_all(old, error);
+
+    DWORD code;
+    std::string out = runPython(L"\"" + (reader / L"pip.whl" / L"pip").wstring() +
+                                L"\" install --quiet --no-input --no-cache-dir --disable-pip-version-check --only-binary :all: --target \"" +
+                                fresh.wstring() + L"\" pdfannots", code);
+    if (code == 0) {
+        // Comprueba que la versión descargada se puede cargar antes de usarla.
+        out = runPython(L"-c \"import sys; sys.path = [p for p in sys.path if not p.endswith('lib')] + [sys.argv[1]]; import pdfannots.cli\" \"" +
+                        fresh.wstring() + L"\"", code);
+    }
+    if (code != 0) {
+        r.detail = lastLine(out);
+        std::filesystem::remove_all(fresh, error);
+        return r;
+    }
+    std::filesystem::rename(current, old, error);
+    if (!error) {
+        std::filesystem::rename(fresh, current, error);
+        if (error) {
+            std::error_code ignored;
+            std::filesystem::rename(old, current, ignored);  // vuelve a dejarlo como estaba
+        }
+    }
+    if (error) r.detail = fromUtf8(error.message());
+    else r.status = UpdateResult::Updated;
+    r.version = installedPdfannots();
+    std::filesystem::remove_all(fresh, error);
+    std::filesystem::remove_all(old, error);
+    return r;
+}
+
 UpdateResult updatePdfannots() {
+    const std::wstring bundled = bundledReader();
+    if (!bundled.empty()) return updateBundled(bundled);
     UpdateResult r;
     DWORD code;
     const std::string out = runPython(L"-m pip install --upgrade --no-input --disable-pip-version-check pdfannots", code);

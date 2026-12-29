@@ -4,6 +4,7 @@ $project = Split-Path $PSScriptRoot
 $out = Join-Path $project 'publicar'
 $exe = Join-Path $project 'Underlined.exe'
 if (-not (Test-Path $exe)) { throw 'Falta Underlined.exe. Compila primero la app.' }
+if (-not (Test-Path (Join-Path $project 'lector\python.exe'))) { throw 'Falta la carpeta lector. Créala con: python instalador\preparar_lector.py' }
 $version = (Get-Item $exe).VersionInfo.ProductVersion.Trim()
 
 $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe",
@@ -18,6 +19,7 @@ $folder = Join-Path $temp "Underlined-$version"
 New-Item -ItemType Directory $folder | Out-Null
 try {
     Copy-Item $exe $folder
+    Copy-Item (Join-Path $project 'lector') $folder -Recurse
     Copy-Item (Join-Path $PSScriptRoot 'LEEME.txt') $folder
     Copy-Item (Join-Path $project 'LICENSE') (Join-Path $folder 'LICENSE.txt')
     Compress-Archive $folder (Join-Path $out "Underlined-$version-portable.zip") -Force

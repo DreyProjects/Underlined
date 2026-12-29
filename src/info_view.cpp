@@ -219,6 +219,7 @@ void InfoView::arrange() {
     y += 24;
     add(with(t.newsTitle, WIDE(APP_VERSION)), gfx.heading.Get(), 8);
     for (const wchar_t* item : t.news) {
+        if (!item) break;
         const float top = y;
         add(item, gfx.body.Get(), 5, false, 18);
         const float after = y;

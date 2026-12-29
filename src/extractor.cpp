@@ -94,7 +94,17 @@ std::vector<Annotation> parseAnnotations(const std::string& utf8) {
 
 }  // namespace
 
+std::wstring bundledReader() {
+    wchar_t exe[4096];
+    const DWORD n = GetModuleFileNameW(nullptr, exe, ARRAYSIZE(exe));
+    if (n == 0 || n >= ARRAYSIZE(exe)) return {};
+    const std::wstring path = exe, folder = path.substr(0, path.find_last_of(L'\\')) + L"\\lector";
+    return GetFileAttributesW((folder + L"\\python.exe").c_str()) != INVALID_FILE_ATTRIBUTES ? folder : L"";
+}
+
 std::wstring pdfannotsPython() {
+    const std::wstring bundled = bundledReader();
+    if (!bundled.empty()) return bundled + L"\\python.exe";
     const std::wstring exe = findPdfannots();
     return exe.empty() ? L"" : findPython(exe);
 }
@@ -112,7 +122,8 @@ void Extractor::cancel() {
 
 ExtractResult Extractor::run(const std::wstring& pdf) {
     ExtractResult result;
-    const std::wstring exe = findPdfannots();
+    const std::wstring python = pdfannotsPython();
+    const std::wstring exe = python.empty() ? findPdfannots() : python;
     if (exe.empty()) {
         result.error = ExtractError::NotFound;
         return result;
@@ -149,12 +160,10 @@ ExtractResult Extractor::run(const std::wstring& pdf) {
     si.hStdError = errWrite;
     PROCESS_INFORMATION pi{};
     // Un nombre de archivo de Windows no puede contener comillas, así que basta con rodearlo.
-    const std::wstring python = findPython(exe);
-    const std::wstring& program = python.empty() ? exe : python;
-    std::wstring cmd = L"\"" + program + L"\"";
+    std::wstring cmd = L"\"" + exe + L"\"";
     if (!python.empty()) cmd += std::wstring(L" -X utf8 -c \"") + CHAPTERS_SCRIPT + L"\"";
     cmd += L" -f json \"" + pdf + L"\"";
-    const BOOL started = CreateProcessW(program.c_str(), cmd.data(), nullptr, nullptr, TRUE,
+    const BOOL started = CreateProcessW(exe.c_str(), cmd.data(), nullptr, nullptr, TRUE,
                                         CREATE_NO_WINDOW | CREATE_SUSPENDED, nullptr, nullptr, &si, &pi);
     CloseHandle(outWrite);
     CloseHandle(errWrite);
