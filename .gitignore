@@ -3,6 +3,8 @@
 
 # El programa compilado se publica en Releases
 *.exe
+*.zip
+publicar/
 build/
 build-*/
 

@@ -1,0 +1,15 @@
+﻿UNDERLINED - versión portable
+Desarrollado por DreyProjects
+
+1. Descomprime esta carpeta donde quieras.
+2. Instala Python: https://www.python.org/downloads/
+3. En PowerShell, escribe: pip install pdfannots
+4. Abre Underlined.exe
+
+Windows puede mostrar un aviso porque el programa no está firmado.
+Para abrirlo: "Más información" y después "Ejecutar de todas formas".
+
+Tus preferencias y la lista de libros recientes se guardan en
+%LOCALAPPDATA%\Underlined. Tus PDF nunca se modifican.
+
+Código y versiones nuevas: https://github.com/DreyProjects/Underlined

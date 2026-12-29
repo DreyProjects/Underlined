@@ -33,9 +33,11 @@ Abre `Underlined.exe` y elige un PDF, o arrástralo a la ventana.
 
 ## Instalar
 
-1. Descarga `Underlined.exe` de la sección
-   [Releases](https://github.com/DreyProjects/Underlined/releases).
-2. Instala [Python](https://www.python.org/downloads/) y después `pdfannots`: `pip install pdfannots`
+1. Instala [Python](https://www.python.org/downloads/).
+2. Descarga de [Releases](https://github.com/DreyProjects/Underlined/releases) el instalador, que también
+   puede instalar `pdfannots`, o el ZIP portable. Con el ZIP, instálalo tú: `pip install pdfannots`
+
+El programa no está firmado, así que Windows puede mostrar un aviso al abrirlo.
 
 Para Windows 10 y 11.
 
@@ -63,12 +65,13 @@ Todo es C++ con las librerías de Windows (Direct2D y DirectWrite para dibujar).
 - `src/updates.cpp`: busca versiones nuevas y actualiza pdfannots.
 - `src/json.h`: interpreta el JSON que devuelve pdfannots.
 
-`disenos/` contiene las maquetas en HTML. La app no las usa.
-
 ## Publicar otra versión
 
 1. Cambia el número y la fecha en `src/version.h`, y las novedades en `src/strings.h`.
-2. Compila y crea una *release* en GitHub con una etiqueta del tipo `v1.1`, con `Underlined.exe` adjunto.
+2. Compila y copia `Underlined.exe` a la carpeta del proyecto.
+3. Ejecuta `instalador/empaquetar.ps1` (necesita [Inno Setup 6](https://jrsoftware.org/isdl.php)). Crea en
+   `publicar/` el instalador y el ZIP.
+4. Crea una *release* en GitHub con una etiqueta del tipo `v1.1` y adjunta los dos archivos.
 
 La app compara su versión con la última *release* al pulsar «Buscar actualizaciones».
 
